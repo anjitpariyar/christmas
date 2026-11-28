@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>christmas.js · deck your website</title>
+<style>
+  :root { --night:#0b1a2c; --card:rgba(18,38,62,.78); --text:#f3f6fa; --soft:#a9bbd0; --berry:#e23b46; --pine:#2f9a58; --gold:#f2c94c; }
+  body.day { --night:#eef3f8; --card:rgba(255,255,255,.86); --text:#1b2635; --soft:#55657a; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; color:var(--text); font:16px/1.55 ui-sans-serif, system-ui, sans-serif;
+         background:linear-gradient(180deg,#081322 0%,#12304f 60%,#1d4569 100%) fixed; }
+  body.day { background:linear-gradient(180deg,#dfe9f4,#f7f9fc) fixed; }
+  main { max-width:900px; margin:0 auto; padding:110px 20px 200px; }
+  h1 { margin:0; font:800 clamp(2.4rem,7vw,4rem)/1.05 Georgia, "Times New Roman", serif; letter-spacing:-.01em; }
+  h1 em { color:var(--berry); font-style:italic; }
+  .tag { margin:.8rem 0 2.2rem; color:var(--soft); font-size:1.15rem; max-width:36em; }
+  .card { background:var(--card); backdrop-filter:blur(6px); border:1px solid rgba(255,255,255,.08); border-radius:18px; padding:22px 24px; margin:0 0 18px; }
+  h2 { margin:0 0 14px; font-size:.78rem; letter-spacing:.14em; text-transform:uppercase; color:var(--soft); }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { position:relative; }
+  .chip input { position:absolute; opacity:0; }
+  .chip span { display:inline-block; padding:7px 14px; border-radius:999px; border:1.5px solid rgba(150,170,195,.45); cursor:pointer; user-select:none; transition:.15s; }
+  .chip input:checked + span { background:var(--pine); border-color:var(--pine); color:#fff; }
+  .chip input:focus-visible + span { outline:2px solid var(--gold); outline-offset:2px; }
+  .row { display:flex; flex-wrap:wrap; gap:14px 26px; align-items:center; }
+  .row label { display:flex; gap:8px; align-items:center; }
+  select, input[type=range] { font:inherit; }
+  select { padding:4px 8px; border-radius:8px; }
+  pre { margin:0 0 12px; padding:16px; border-radius:12px; background:#06101c; color:#d8e6f3; font:13px/1.6 ui-monospace, monospace; overflow:auto; white-space:pre-wrap; word-break:break-word; }
+  .tabs { display:flex; gap:6px; margin-bottom:10px; }
+  .tabs button, .copy { font:inherit; border:0; border-radius:8px; padding:6px 14px; cursor:pointer; }
+  .tabs button { background:transparent; color:var(--soft); }
+  .tabs button[aria-selected=true] { background:rgba(150,170,195,.2); color:var(--text); }
+  .copy { background:var(--berry); color:#fff; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Deck the halls of <em>your website</em></h1>
+  <p class="tag">Snow, a pine garland with chasing lights, a tree with presents underneath and a snowman who waves back. One script tag. Pick what you like below.</p>
+
+  <section class="card">
+    <h2>Decorations</h2>
+    <div class="chips" id="chips"></div>
+  </section>
+
+  <section class="card">
+    <h2>Feel</h2>
+    <div class="row">
+      <label>Mood <select id="mood"><option>calm</option><option selected>cozy</option><option>festive</option><option>blizzard</option></select></label>
+      <label>Palette <select id="palette"><option selected>classic</option><option>warm</option><option>icy</option></select></label>
+      <label>Size <input id="scale" type="range" min="0.6" max="1.4" step="0.1" value="1"></label>
+      <label><input id="day" type="checkbox"> Daytime page</label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Add it to your site</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" aria-selected="true" data-tab="script">Script tag</button>
+      <button role="tab" aria-selected="false" data-tab="npm">npm</button>
+    </div>
+    <pre><code id="code"></code></pre>
+    <button class="copy" id="copy">Copy</button>
+  </section>
+</main>
+
+<script src="./dist/christmas.iife.js" data-dates="always"
+        data-effects="snow garland lights stars sleigh drifts tree presents snowman sparkle"></script>
+<script>
+  const halls = Christmas.halls;
+  const VERSION = "0.1.0";
+  let tab = "script";
+
+  const chips = document.getElementById("chips");
+  for (const name of Christmas.ALL) {
+    const label = document.createElement("label");
+    label.className = "chip";
+    label.innerHTML = `<input type="checkbox"><span>${name}</span>`;
+    const box = label.querySelector("input");
+    box.checked = halls.has(name);
+    box.addEventListener("change", () => { box.checked ? halls.add(name) : halls.remove(name); render(); });
+    chips.appendChild(label);
+  }
+
+  const mood = document.getElementById("mood");
+  const palette = document.getElementById("palette");
+  const scale = document.getElementById("scale");
+  mood.addEventListener("change", () => { halls.set({ mood: mood.value }); render(); });
+  palette.addEventListener("change", () => { halls.set({ palette: palette.value }); render(); });
+  scale.addEventListener("change", () => { halls.set({ scale: +scale.value }); render(); });
+  document.getElementById("day").addEventListener("change", (e) => document.body.classList.toggle("day", e.target.checked));
+
+  document.querySelectorAll("[data-tab]").forEach((b) => b.addEventListener("click", () => {
+    tab = b.dataset.tab;
+    document.querySelectorAll("[data-tab]").forEach((o) => o.setAttribute("aria-selected", String(o === b)));
+    render();
+  }));
+
+  function render() {
+    const effects = halls.effects.join(" ");
+    const extras = [
+      mood.value !== "cozy" && ["mood", mood.value],
+      palette.value !== "classic" && ["palette", palette.value],
+      scale.value !== "1" && ["scale", scale.value],
+    ].filter(Boolean);
+    document.getElementById("code").textContent = tab === "script"
+      ? `<script src="https://cdn.jsdelivr.net/npm/christmas.js@${VERSION}/dist/christmas.iife.js"\n        data-effects="${effects}"${extras.map(([k, v]) => `\n        data-${k}="${v}"`).join("")}><\/script>`
+      : `npm install christmas.js\n\nimport { deck } from "christmas.js";\n\ndeck({\n  effects: "${effects}",${extras.map(([k, v]) => `\n  ${k}: ${k === "scale" ? v : `"${v}"`},`).join("")}\n});`;
+  }
+
+  document.getElementById("copy").addEventListener("click", async (e) => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("code").textContent);
+      e.target.textContent = "Copied";
+    } catch {
+      e.target.textContent = "Select the text to copy";
+    }
+    setTimeout(() => (e.target.textContent = "Copy"), 1600);
+  });
+  render();
+</script>
+</body>
+</html>

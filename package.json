@@ -1,0 +1,60 @@
+{
+  "name": "christmas.js",
+  "version": "0.1.0",
+  "description": "Deck your website for the holidays: snowfall, a pine garland with chasing lights, a decorated tree, a waving snowman and Santa's sleigh. One script tag, zero dependencies.",
+  "author": "anjitpariyar@gmail.com",
+  "repository": { "type": "git", "url": "git+https://github.com/<you>/christmas.js.git" },
+  "homepage": "https://github.com/<you>/christmas.js#readme",
+  "bugs": "https://github.com/<you>/christmas.js/issues",
+  "type": "module",
+  "main": "./dist/christmas.cjs",
+  "module": "./dist/christmas.js",
+  "types": "./dist/christmas.d.ts",
+  "unpkg": "./dist/christmas.iife.js",
+  "jsdelivr": "./dist/christmas.iife.js",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/christmas.d.ts",
+        "default": "./dist/christmas.js"
+      },
+      "require": {
+        "types": "./dist/christmas.d.cts",
+        "default": "./dist/christmas.cjs"
+      }
+    },
+    "./script": "./dist/christmas.iife.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "demo": "npm run build && rm -rf demo/dist && cp -r dist demo/dist && npx --yes serve demo",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "keywords": [
+    "christmas",
+    "xmas",
+    "holiday",
+    "snow",
+    "snowfall",
+    "winter",
+    "decorations",
+    "festive",
+    "seasonal",
+    "no-dependencies"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "26",
+    "tsup": "^9.0.0",
+    "typescript": "5",
+    "vitest": "3"
+  }
+}
