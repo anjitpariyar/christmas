@@ -1,5 +1,7 @@
 # christmas.js
 
+![christmas.js preview](demo/christmas-js.png)
+
 Deck your website for the holidays. Snow drifts down and banks up along the bottom of the window. A pine garland with chasing lights hangs across the top, with baubles swinging beneath it. A decorated tree stands with presents underneath, a snowman waves, and Santa's sleigh crosses a starry sky behind a reindeer with a glowing red nose.
 
 - **One script tag**, or `npm install` and a single `deck()` call
