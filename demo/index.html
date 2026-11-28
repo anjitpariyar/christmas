@@ -3,7 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>christmas.js · deck your website</title>
+<title>christmas.js · Christmas decorations &amp; snow effect for any website</title>
+<meta name="description" content="Add falling snow, a pine garland with twinkling lights, a Christmas tree, a waving snowman and Santa's sleigh to any website with one script tag. Free, open source, zero dependencies, about 10 KB.">
+<meta name="robots" content="index, follow">
+<meta name="author" content="Anjit Pariyar">
+<meta name="theme-color" content="#0b1a2c">
+<link rel="canonical" href="https://anjitpariyar.github.io/christmas/">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+
+<meta name="google-site-verification" content="njhIbAz0r2SFiESkHchCbj80Qt7ZvTYWFu9Q133UtA4">
+
+<!-- Open Graph / social previews -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="christmas.js">
+<meta property="og:url" content="https://anjitpariyar.github.io/christmas/">
+<meta property="og:title" content="christmas.js · Christmas decorations & snow effect for any website">
+<meta property="og:description" content="Snow, a pine garland with chasing lights, a tree with presents and a snowman who waves back. One script tag, zero dependencies.">
+<meta property="og:image" content="https://anjitpariyar.github.io/christmas/christmas-js.png">
+<meta property="og:image:width" content="1845">
+<meta property="og:image:height" content="959">
+<meta property="og:image:alt" content="A website decorated by christmas.js with snow, garland lights, a tree and a snowman">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="christmas.js · Christmas decorations & snow effect for any website">
+<meta name="twitter:description" content="Snow, garland lights, a tree, a snowman and Santa's sleigh for your website. One script tag, zero dependencies.">
+<meta name="twitter:image" content="https://anjitpariyar.github.io/christmas/christmas-js.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "christmas.js",
+  "description": "A zero-dependency JavaScript library that decorates any website for Christmas: falling snow, a pine garland with twinkling lights, a decorated tree, presents, a waving snowman and Santa's sleigh.",
+  "url": "https://anjitpariyar.github.io/christmas/",
+  "codeRepository": "https://github.com/anjitpariyar/christmas",
+  "programmingLanguage": "JavaScript",
+  "runtimePlatform": "Web browser",
+  "license": "https://opensource.org/licenses/MIT",
+  "image": "https://anjitpariyar.github.io/christmas/christmas-js.png",
+  "author": { "@type": "Person", "name": "Anjit Pariyar", "url": "https://github.com/anjitpariyar" }
+}
+</script>
+
+<!-- Google Analytics 4: set your measurement ID (G-XXXXXXXXXX). Nothing loads while it is empty. -->
+<script>
+  (function () {
+    var GA_ID = "";
+    if (!GA_ID) return;
+    var s = document.createElement("script");
+    s.async = true;
+    s.src = "https://www.googletagmanager.com/gtag/js?id=" + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag("js", new Date());
+    gtag("config", GA_ID);
+  })();
+</script>
 <style>
   :root { --night:#0b1a2c; --card:rgba(18,38,62,.78); --text:#f3f6fa; --soft:#a9bbd0; --berry:#e23b46; --pine:#2f9a58; --gold:#f2c94c; }
   body.day { --night:#eef3f8; --card:rgba(255,255,255,.86); --text:#1b2635; --soft:#55657a; }
@@ -33,12 +88,25 @@
   .tabs button { background:transparent; color:var(--soft); }
   .tabs button[aria-selected=true] { background:rgba(150,170,195,.2); color:var(--text); }
   .copy { background:var(--berry); color:#fff; }
+  .card p { margin:0 0 10px; }
+  .card ul { margin:0; padding-left:1.2em; }
+  .card li { margin:4px 0; }
+  .card code { font:13px ui-monospace, monospace; }
+  a { color:var(--gold); }
+  body.day a { color:#a3391f; }
+  .links { display:flex; flex-wrap:wrap; gap:10px 18px; margin:-1.2rem 0 2.2rem; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 220px; color:var(--soft); font-size:.9rem; }
 </style>
 </head>
 <body>
 <main>
   <h1>Deck the halls of <em>your website</em></h1>
-  <p class="tag">Snow, a pine garland with chasing lights, a tree with presents underneath and a snowman who waves back. One script tag. Pick what you like below.</p>
+  <p class="tag">Christmas decorations for any website: falling snow, a pine garland with chasing lights, a tree with presents underneath and a snowman who waves back. One script tag. Pick what you like below.</p>
+  <nav class="links" aria-label="Project links">
+    <a href="https://github.com/anjitpariyar/christmas">Source on GitHub</a>
+    <a href="https://www.npmjs.com/package/christmas.js">christmas.js on npm</a>
+    <a href="https://github.com/anjitpariyar/christmas#readme">Documentation</a>
+  </nav>
 
   <section class="card">
     <h2>Decorations</h2>
@@ -64,7 +132,27 @@
     <pre><code id="code"></code></pre>
     <button class="copy" id="copy">Copy</button>
   </section>
+
+  <section class="card">
+    <h2>Why christmas.js</h2>
+    <ul>
+      <li><strong>One script tag</strong>, or <code>npm install christmas.js</code> and a single <code>deck()</code> call.</li>
+      <li><strong>Zero dependencies</strong>, about 10 KB gzipped with all artwork and CSS included.</li>
+      <li><strong>Never in the way</strong>: decorations don't block links, buttons or text selection.</li>
+      <li><strong>Kind to visitors</strong>: honours reduced-motion settings, uses fewer snowflakes on phones and pauses in background tabs.</li>
+      <li><strong>Seasonal</strong>: shows from 1 December to 6 January unless you choose other dates.</li>
+      <li><strong>Works everywhere</strong>: plain HTML, WordPress, React, Vue, Svelte, Next.js and other frameworks.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>How to add snow to your website</h2>
+    <p>Paste the script tag above into your page's <code>&lt;head&gt;</code> or just before <code>&lt;/body&gt;</code>. Choose decorations with <code>data-effects</code>, set the mood (calm, cozy, festive or blizzard) with <code>data-mood</code>, and pick a classic, warm or icy palette with <code>data-palette</code>. The full list of options is in the <a href="https://github.com/anjitpariyar/christmas#readme">documentation</a>.</p>
+  </section>
 </main>
+<footer>
+  christmas.js is free and open source under the MIT licence, made by <a href="https://github.com/anjitpariyar">Anjit Pariyar</a>.
+</footer>
 
 <script src="./dist/christmas.iife.js" data-dates="always"
         data-effects="snow garland lights stars sleigh drifts tree presents snowman sparkle"></script>

@@ -4,7 +4,7 @@
   "description": "Deck your website for the holidays: snowfall, a pine garland with chasing lights, a decorated tree, a waving snowman and Santa's sleigh. One script tag, zero dependencies.",
   "author": "Anjit Pariyar <anjitpariyar@gmail.com> (https://github.com/anjitpariyar)",
   "repository": { "type": "git", "url": "git+https://github.com/anjitpariyar/christmas.git" },
-  "homepage": "https://github.com/anjitpariyar/christmas#readme",
+  "homepage": "https://anjitpariyar.github.io/christmas/",
   "bugs": "https://github.com/anjitpariyar/christmas/issues",
   "type": "module",
   "main": "./dist/christmas.cjs",
@@ -39,6 +39,9 @@
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
   "keywords": [
+    "christmas-decorations",
+    "snow-effect",
+    "snowflakes",
     "christmas",
     "xmas",
     "holiday",
