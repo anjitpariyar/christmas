@@ -35,6 +35,30 @@ const halls = deck({ effects: "snow garland lights tree", mood: "festive" });
 
 Importing does nothing on its own; decorations go up when you call `deck()`.
 
+The package ships ES module, CommonJS and TypeScript builds through its `exports` map, so it works with Vite, webpack 5, Rollup, esbuild, Parcel 2, Rspack, Turbopack (Next.js) and Bun, and with `require("christmas.js")` in older CommonJS setups. Type definitions are included.
+
+### As an ES module, without a bundler
+
+```html
+<script type="module">
+  import { deck } from "https://cdn.jsdelivr.net/npm/christmas.js@0.1.0/dist/christmas.js";
+
+  const halls = deck({ effects: "snow garland lights tree", mood: "festive" });
+</script>
+```
+
+Or use an import map so the code reads the same as with a bundler:
+
+```html
+<script type="importmap">
+  { "imports": { "christmas.js": "https://cdn.jsdelivr.net/npm/christmas.js@0.1.0/dist/christmas.js" } }
+</script>
+<script type="module">
+  import { deck } from "christmas.js";
+  deck();
+</script>
+```
+
 ## Decorations
 
 | Name | What you get |

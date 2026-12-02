@@ -128,6 +128,7 @@
     <div class="tabs" role="tablist">
       <button role="tab" aria-selected="true" data-tab="script">Script tag</button>
       <button role="tab" aria-selected="false" data-tab="npm">npm</button>
+      <button role="tab" aria-selected="false" data-tab="esm">ES module</button>
     </div>
     <pre><code id="code"></code></pre>
     <button class="copy" id="copy">Copy</button>
@@ -193,9 +194,14 @@
       palette.value !== "classic" && ["palette", palette.value],
       scale.value !== "1" && ["scale", scale.value],
     ].filter(Boolean);
-    document.getElementById("code").textContent = tab === "script"
-      ? `<script src="https://cdn.jsdelivr.net/npm/christmas.js@${VERSION}/dist/christmas.iife.js"\n        data-effects="${effects}"${extras.map(([k, v]) => `\n        data-${k}="${v}"`).join("")}><\/script>`
-      : `npm install christmas.js\n\nimport { deck } from "christmas.js";\n\ndeck({\n  effects: "${effects}",${extras.map(([k, v]) => `\n  ${k}: ${k === "scale" ? v : `"${v}"`},`).join("")}\n});`;
+    const cdn = `https://cdn.jsdelivr.net/npm/christmas.js@${VERSION}/dist`;
+    const call = (indent) => `deck({\n${indent}  effects: "${effects}",${extras.map(([k, v]) => `\n${indent}  ${k}: ${k === "scale" ? v : `"${v}"`},`).join("")}\n${indent}});`;
+    document.getElementById("code").textContent =
+      tab === "script"
+        ? `<script src="${cdn}/christmas.iife.js"\n        data-effects="${effects}"${extras.map(([k, v]) => `\n        data-${k}="${v}"`).join("")}><\/script>`
+      : tab === "npm"
+        ? `npm install christmas.js\n\nimport { deck } from "christmas.js";\n\n${call("")}`
+        : `<script type="module">\n  import { deck } from "${cdn}/christmas.js";\n\n  ${call("  ")}\n<\/script>`;
   }
 
   document.getElementById("copy").addEventListener("click", async (e) => {
